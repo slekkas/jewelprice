@@ -1860,8 +1860,9 @@
       <div class="field"><label data-i18n="coinMarkupSilverLbl">Κέρδος ασημένιου νομίσματος (€)</label><input type="number" id="coinMarkupSilverInput" placeholder="0" step="1" inputmode="decimal"><div class="hint" data-i18n="coinMarkupSilverHint">0 = εμφανίζεται μόνο η αξία αργύρου, χωρίς προτεινόμενη τιμή πώλησης.</div></div>
       <div class="field"><label data-i18n="refiningLossLbl">Απώλεια καθαρισμού μετάλλου (%)</label><input type="number" id="refiningLossInput" placeholder="3" step="0.1" inputmode="decimal"><div class="hint" data-i18n="refiningLossHint">Πόσο χάνεται όταν λιώνετε/καθαρίζετε scrap σε καθαρό χρυσό/ασήμι. Χρησιμοποιείται για το κέρδος όταν αγοράζετε μέταλλο κάτω από την αξία του.</div></div>
       <div class="field"><label data-i18n="metalWasteLbl">Φύρα μετάλλου (%)</label><input type="number" id="metalWastageInput" placeholder="10" step="0.5" inputmode="decimal"><div class="hint" data-i18n="metalWasteHint">Όσο χάνεται όταν δουλεύετε δικό σας μέταλλο — χύτευση, λιμάρισμα, γυάλισμα. Προτείνεται όταν βάζετε παλαιό μέταλλο σε μια δουλειά — μπορείτε να το αλλάξετε σε κάθε δουλειά.</div></div>
-      <div class="field"><label data-i18n="tiDeductLbl">Έκπτωση χρυσού — ανταλλαγή (%)</label><input type="number" id="tradeInDeductInput" placeholder="10" step="0.5" inputmode="decimal"><div class="hint" data-i18n="tiDeductHint">Όταν ο πελάτης δίνει χρυσό για να πάρει κόσμημα, πόσο κάτω από την αξία του μετάλλου τον παίρνετε. 10% σε αξία 85,04 € σημαίνει πίστωση 76,54 €. Μπορείτε να το αλλάξετε και σε κάθε πώληση χωριστά. 0 = πλήρης αξία.</div></div>
-      <div class="field"><label data-i18n="cashBuyLbl">Έκπτωση χρυσού — μετρητά (%)</label><input type="number" id="cashBuyDeductInput" placeholder="20" step="0.5" inputmode="decimal"><div class="hint" data-i18n="cashBuyHint">Όταν ο πελάτης θέλει ΧΡΗΜΑΤΑ αντί για κόσμημα. Πάντα μεγαλύτερη από την ανταλλαγή — στην ανταλλαγή κερδίζετε και από το κόσμημα που πουλάτε, ενώ εδώ βγάζετε μόνο από το μέταλλο. Στην αγορά: 10–15% για ανταλλαγή, 20–40% για μετρητά.</div></div>
+      <div class="field"><label data-i18n="tiDeductLbl">Έκπτωση χρυσού — ανταλλαγή (%)</label><input type="number" id="tradeInDeductInput" oninput="_dkPlaceholders()" placeholder="10" step="0.5" inputmode="decimal"><div class="hint" data-i18n="tiDeductHint">Όταν ο πελάτης δίνει χρυσό για να πάρει κόσμημα, πόσο κάτω από την αξία του μετάλλου τον παίρνετε. 10% σε αξία 85,04 € σημαίνει πίστωση 76,54 €. Μπορείτε να το αλλάξετε και σε κάθε πώληση χωριστά. 0 = πλήρης αξία.</div></div>
+      <div class="field"><label data-i18n="cashBuyLbl">Έκπτωση χρυσού — μετρητά (%)</label><input type="number" id="cashBuyDeductInput" oninput="_dkPlaceholders()" placeholder="20" step="0.5" inputmode="decimal"><div class="hint" data-i18n="cashBuyHint">Όταν ο πελάτης θέλει ΧΡΗΜΑΤΑ αντί για κόσμημα. Πάντα μεγαλύτερη από την ανταλλαγή — στην ανταλλαγή κερδίζετε και από το κόσμημα που πουλάτε, ενώ εδώ βγάζετε μόνο από το μέταλλο. Στην αγορά: 10–15% για ανταλλαγή, 20–40% για μετρητά.</div></div>
+      <div class="field" id="deductKaratField"><label data-i18n="dkTitle">Έκπτωση ανά καράτι (προαιρετικό)</label><div class="hint" data-i18n="dkHint">Ο χρυσός με λίγα καράτια είναι κυρίως άλλα μέταλλα που πρέπει να καθαριστούν, γι’ αυτό αφαιρείται περισσότερο. Αφήστε κενό για να ισχύει η γενική έκπτωση από πάνω.</div><div id="deductKaratTable" style="margin-top:8px"></div></div>
       <div class="field"><label data-i18n="myCoinsLbl">Τα νομίσματά μου</label><div class="hint" data-i18n="myCoinsHint">Νομίσματα που προσθέσατε εσείς (αναγνωρίζονται από βάρος). Διαγράψτε όποιο δεν χρειάζεστε.</div><div id="customCoinsList" style="margin-top:8px"></div></div>
       <div class="field">
         <label data-i18n="weightTiers">Βάρος → Περιθώριο (έως 5 επίπεδα)</label>
@@ -3680,6 +3681,7 @@ const T = {
     sbHoldEst:'≈ εκτίμηση σε {n} από αυτές (παλαιότερες πωλήσεις, χωρίς καταγεγραμμένο αρχικό κόστος)',
     cashBuyLbl:'Έκπτωση χρυσού — μετρητά (%)',
     cashBuyHint:'Όταν ο πελάτης θέλει ΧΡΗΜΑΤΑ αντί για κόσμημα. Πάντα μεγαλύτερη από την ανταλλαγή — στην ανταλλαγή κερδίζετε και από το κόσμημα που πουλάτε, ενώ εδώ βγάζετε μόνο από το μέταλλο. Στην αγορά: 10–15% για ανταλλαγή, 20–40% για μετρητά.',
+    dkTitle:'Έκπτωση ανά καράτι (προαιρετικό)', dkHint:'Ο χρυσός με λίγα καράτια είναι κυρίως άλλα μέταλλα που πρέπει να καθαριστούν, γι’ αυτό αφαιρείται περισσότερο. Αφήστε κενό για να ισχύει η γενική έκπτωση από πάνω.', dkKarat:'Καράτια', dkEx:'Ανταλλαγή %', dkCash:'Μετρητά %', dkSuggest:'Συμπλήρωση προτεινόμενων', dkClear:'Καθαρισμός', dkSuggestNote:'Συμπληρώθηκαν προτάσεις — πατήστε Αποθήκευση για να ισχύσουν.',
     gcheckBtn:'Χρυσός πελάτη',
     gcheckTitle:'Χρυσός πελάτη',
     gcheckExchange:'Για ανταλλαγή',
@@ -4315,6 +4317,7 @@ const T = {
     sbHoldEst:'≈ estimated on {n} of them (older sales with no recorded original cost)',
     cashBuyLbl:'Gold deduction — cash (%)',
     cashBuyHint:'When the customer wants MONEY instead of jewelry. Always higher than the exchange rate — on an exchange you also earn on the piece you sell, whereas here the metal is your only margin. The trade runs 10–15% for an exchange, 20–40% for cash.',
+    dkTitle:'Deduction per karat (optional)', dkHint:'Low-karat gold is mostly other metals that must be refined away, so more is taken off it. Leave blank to use the general rate above.', dkKarat:'Karat', dkEx:'Exchange %', dkCash:'Cash %', dkSuggest:'Fill suggested', dkClear:'Clear', dkSuggestNote:'Suggestions filled in — press Save to apply them.',
     gcheckBtn:'Customer\'s gold',
     gcheckTitle:'Customer\'s gold',
     gcheckExchange:'To exchange',
@@ -5107,7 +5110,7 @@ function defaultState() {
     // 17% = Karpathos reduced island VAT rate (not the 24% mainland rate).
     // Only used until applyCloudConfig loads the owner's saved value.
     vat: 17, margin: 35, currency: '€', manualGold: '', manualSilver: '', weightTiers: [], dateLocale: 'el-GR',
-    coinMarkup: 30, coinMarkupSilver: 0, customCoins: [], refiningLoss: 3, metalWastage: METAL_WASTE_DEFAULT, tradeInDeduct: 10, cashBuyDeduct: 20,
+    coinMarkup: 30, coinMarkupSilver: 0, customCoins: [], refiningLoss: 3, metalWastage: METAL_WASTE_DEFAULT, tradeInDeduct: 10, cashBuyDeduct: 20, deductByKarat: {},
     autoRoundStep: 5, autoRoundMin: 20, profitPctBase: 'cost'
   };
 }
@@ -5544,6 +5547,7 @@ function cloudConfig() {
            telegramToken: tgToken, coinMarkup: state.coinMarkup, coinMarkupSilver: state.coinMarkupSilver,
            customCoins: state.customCoins || [], refiningLoss: state.refiningLoss, metalWastage: state.metalWastage,
            tradeInDeduct: state.tradeInDeduct, cashBuyDeduct: state.cashBuyDeduct,
+           deductByKarat: state.deductByKarat || {},
            autoRoundStep: state.autoRoundStep, autoRoundMin: state.autoRoundMin,
            profitPctBase: state.profitPctBase,
            aiKey: localStorage.getItem('jpro_ai_key') || '',
@@ -5697,6 +5701,7 @@ function applyCloudConfig(cfg) {
   if (cfg.metalWastage !== undefined) state.metalWastage = cfg.metalWastage;
   if (cfg.tradeInDeduct !== undefined) state.tradeInDeduct = cfg.tradeInDeduct;
   if (cfg.cashBuyDeduct !== undefined) state.cashBuyDeduct = cfg.cashBuyDeduct;
+  if (cfg.deductByKarat !== undefined) state.deductByKarat = cfg.deductByKarat || {};
   if (cfg.autoRoundStep !== undefined) state.autoRoundStep = cfg.autoRoundStep;
   if (cfg.autoRoundMin !== undefined) state.autoRoundMin = cfg.autoRoundMin;
   if (cfg.profitPctBase !== undefined) state.profitPctBase = cfg.profitPctBase;
@@ -16143,13 +16148,105 @@ const CASHBUY_DEDUCT_DEFAULT = 20;
 
 // Read through helpers, never off `state` directly: a device whose saved
 // jpro_state predates these keys would otherwise read `undefined` (v12.14).
-function _tradeInDeductPct() {
+//
+// PER KARAT (v13.42). Low-karat gold is mostly alloy that has to be refined away,
+// so buyers deduct far more from 9K than from 24K (an Athens buyer's own price list
+// works out at ~9% off 24K, ~14% off 14–22K, ~24% off 9K). `state.deductByKarat`
+// holds OPTIONAL overrides keyed 'gold:14' → { x: exchange %, c: cash % }; a blank
+// value falls back to the single rate above, so with no overrides nothing changes.
+// Called without a karat these return the plain rate, exactly as before.
+const DEDUCT_KARATS = ['24', '22', '21', '18', '14', '9'];
+function _deductOverride(metal, karat, which) {
+  if (!metal || karat == null) return NaN;
+  const row = (state.deductByKarat || {})[metal + ':' + karat];
+  const v = row ? parseFloat(row[which]) : NaN;
+  return isNaN(v) ? NaN : Math.max(0, Math.min(100, v));
+}
+function _tradeInDeductPct(metal, karat) {
+  const o = _deductOverride(metal, karat, 'x');
+  if (!isNaN(o)) return o;
   const v = parseFloat(state.tradeInDeduct);
   return isNaN(v) ? TRADEIN_DEDUCT_DEFAULT : Math.max(0, Math.min(100, v));
 }
-function _cashBuyDeductPct() {
+function _cashBuyDeductPct(metal, karat) {
+  const o = _deductOverride(metal, karat, 'c');
+  if (!isNaN(o)) return o;
   const v = parseFloat(state.cashBuyDeduct);
   return isNaN(v) ? CASHBUY_DEDUCT_DEFAULT : Math.max(0, Math.min(100, v));
+}
+
+// Settings → the per-karat table. A blank cell shows the general rate as its
+// placeholder, so it is always visible what will actually apply.
+function _renderDeductTable() {
+  const box = document.getElementById('deductKaratTable'); if (!box) return;
+  const tx = parseFloat(document.getElementById('tradeInDeductInput')?.value);
+  const tc = parseFloat(document.getElementById('cashBuyDeductInput')?.value);
+  const gx = isNaN(tx) ? _tradeInDeductPct() : tx, gc = isNaN(tc) ? _cashBuyDeductPct() : tc;
+  const map = state.deductByKarat || {};
+  const cell = 'width:100%;min-width:0;box-sizing:border-box;padding:7px 8px;font-size:15px;text-align:center';
+  const head = `<div style="display:grid;grid-template-columns:64px 1fr 1fr;gap:8px;font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;padding:0 0 4px">
+      <span>${t('dkKarat')}</span><span style="text-align:center">${t('dkEx')}</span><span style="text-align:center">${t('dkCash')}</span></div>`;
+  const rows = DEDUCT_KARATS.map(k => {
+    const r = map['gold:' + k] || {};
+    const v = x => (r[x] != null && r[x] !== '' && !isNaN(parseFloat(r[x]))) ? parseFloat(r[x]) : '';
+    return `<div style="display:grid;grid-template-columns:64px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px">
+      <span style="font-family:var(--font-mono);color:var(--gold)">${k}K</span>
+      <input type="number" id="dk_x_${k}" value="${v('x')}" placeholder="${_fmtRate(gx)}" step="0.5" min="0" max="100" inputmode="decimal" style="${cell}">
+      <input type="number" id="dk_c_${k}" value="${v('c')}" placeholder="${_fmtRate(gc)}" step="0.5" min="0" max="100" inputmode="decimal" style="${cell}">
+    </div>`;
+  }).join('');
+  box.innerHTML = head + rows + `<div style="display:flex;gap:8px;margin-top:4px">
+      <button type="button" style="flex:1;padding:10px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.35);color:var(--gold-light);border-radius:6px;font-family:&quot;DM Mono&quot;,monospace;font-size:11px;letter-spacing:0.08em;cursor:pointer;text-transform:uppercase" onclick="_dkSuggest()">${t('dkSuggest')}</button>
+      <button type="button" style="flex:0 0 auto;padding:10px 14px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.35);color:var(--gold-light);border-radius:6px;font-family:&quot;DM Mono&quot;,monospace;font-size:11px;letter-spacing:0.08em;cursor:pointer;text-transform:uppercase" onclick="_dkClear()">${t('dkClear')}</button>
+    </div>`;
+}
+
+function _dkPlaceholders() {
+  const gx = parseFloat(document.getElementById('tradeInDeductInput')?.value);
+  const gc = parseFloat(document.getElementById('cashBuyDeductInput')?.value);
+  for (const k of DEDUCT_KARATS) {
+    const ex = document.getElementById('dk_x_' + k), ca = document.getElementById('dk_c_' + k);
+    if (ex) ex.placeholder = _fmtRate(isNaN(gx) ? _tradeInDeductPct() : gx);
+    if (ca) ca.placeholder = _fmtRate(isNaN(gc) ? _cashBuyDeductPct() : gc);
+  }
+}
+
+function _readDeductTable() {
+  const out = {};
+  for (const k of DEDUCT_KARATS) {
+    const x = parseFloat(document.getElementById('dk_x_' + k)?.value);
+    const c = parseFloat(document.getElementById('dk_c_' + k)?.value);
+    const row = {};
+    if (!isNaN(x)) row.x = Math.max(0, Math.min(100, x));
+    if (!isNaN(c)) row.c = Math.max(0, Math.min(100, c));
+    if (Object.keys(row).length) out['gold:' + k] = row;
+  }
+  // Nothing typed in a table that was never shown must not wipe what the cloud holds.
+  if (!document.getElementById('dk_x_24')) return state.deductByKarat || {};
+  return out;
+}
+
+// Suggested rates, built around the owner's own general rates: purer gold costs
+// almost nothing to refine (less off), 9K is mostly alloy (much more off). Only
+// fills the boxes — nothing applies until Save is pressed.
+function _dkSuggest() {
+  const gx = parseFloat(document.getElementById('tradeInDeductInput')?.value);
+  const gc = parseFloat(document.getElementById('cashBuyDeductInput')?.value);
+  const X = isNaN(gx) ? _tradeInDeductPct() : gx, C = isNaN(gc) ? _cashBuyDeductPct() : gc;
+  const step = { '24': [-3, -6], '22': [-1, -3], '21': [-1, -3], '18': [0, 0], '14': [0, 0], '9': [8, 8] };
+  for (const k of DEDUCT_KARATS) {
+    const [dx, dc] = step[k];
+    const ex = document.getElementById('dk_x_' + k), ca = document.getElementById('dk_c_' + k);
+    if (ex) ex.value = Math.max(0, Math.min(100, X + dx));
+    if (ca) ca.value = Math.max(0, Math.min(100, C + dc));
+  }
+  showToast(t('dkSuggestNote'));
+}
+function _dkClear() {
+  for (const k of DEDUCT_KARATS) {
+    const ex = document.getElementById('dk_x_' + k), ca = document.getElementById('dk_c_' + k);
+    if (ex) ex.value = ''; if (ca) ca.value = '';
+  }
 }
 
 // What a trade-in may cover: the amount less anything a certificate already paid
@@ -16232,18 +16329,34 @@ function _tiPartsValued(p) {
 // The form as a valuation, or null while it is still incomplete.
 function _tiSpec(p) {
   const _parts = _tiPartsValued(p);
+  // The rate follows the karat (v13.42) unless one was agreed earlier: a saved
+  // sale being edited, or a Hold from the gold check. Those mark the hidden field
+  // `fixed`, and then its value is used as it stands.
+  const _pctEl = document.getElementById(p + 'TiPct');
+  const _fixed = _pctEl && _pctEl.dataset.fixed === '1';
   if (_parts) {
-    let pctM = parseFloat(document.getElementById(p + 'TiPct')?.value);
-    if (!isFinite(pctM) || pctM < 0) pctM = 0;
-    if (pctM > 100) pctM = 100;
     const meltKnown = _parts.every(x => x.melt != null);
     const melt = meltKnown ? parseFloat(_parts.reduce((a, x) => a + x.melt, 0).toFixed(2)) : null;
+    let pctM, suggested = null;
+    if (_fixed) {
+      pctM = parseFloat(_pctEl.value);
+      if (!isFinite(pctM) || pctM < 0) pctM = 0;
+      if (pctM > 100) pctM = 100;
+      if (melt != null) suggested = parseFloat((melt * (1 - pctM / 100)).toFixed(2));
+    } else if (melt != null) {
+      // Each karat at its own rate; the stored % is the effective blend.
+      suggested = parseFloat(_parts.reduce((a, x) =>
+        a + x.melt * (1 - _tradeInDeductPct(x.metal, x.karat) / 100), 0).toFixed(2));
+      pctM = melt > 0 ? parseFloat(((melt - suggested) / melt * 100).toFixed(2)) : 0;
+      if (_pctEl) _pctEl.value = _fmtRate(pctM);
+    } else {
+      pctM = _tradeInDeductPct(_parts[0].metal, _parts[0].karat);
+    }
     return {
       metal: _parts[0].metal, karat: _parts[0].karat, fineness: _parts[0].fineness,
       grams: _gRound(_parts.reduce((a, x) => a + x.grams, 0)),
       pure: _gRound(_parts.reduce((a, x) => a + x.pure, 0)),
-      melt, pct: pctM, parts: _parts,
-      suggested: melt != null ? parseFloat((melt * (1 - pctM / 100)).toFixed(2)) : null
+      melt, pct: pctM, parts: _parts, suggested
     };
   }
   const kv = document.getElementById(p + 'TiKarat')?.value || '';
@@ -16256,9 +16369,15 @@ function _tiSpec(p) {
   const pure = _gRound(grams * preset.f);
   const spot = metal === 'silver' ? getSilverPrice() : getGoldPrice();
   const melt = spot ? parseFloat(((spot / TROY_OZ_TO_GRAM) * pure).toFixed(2)) : null;
-  let pct = parseFloat(document.getElementById(p + 'TiPct')?.value);
-  if (!isFinite(pct) || pct < 0) pct = 0;
-  if (pct > 100) pct = 100;
+  let pct;
+  if (_fixed) {
+    pct = parseFloat(_pctEl.value);
+    if (!isFinite(pct) || pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+  } else {
+    pct = _tradeInDeductPct(metal, karat);
+    if (_pctEl) _pctEl.value = _fmtRate(pct);
+  }
   return {
     metal, karat, fineness: preset.f, grams: _gRound(grams), pure, melt, pct,
     suggested: melt != null ? parseFloat((melt * (1 - pct / 100)).toFixed(2)) : null
@@ -16357,7 +16476,7 @@ function _tiClear(p) {
   const btn = document.getElementById(p + 'TiBtn'); if (btn) btn.style.display = '';
   ['TiWeight', 'TiCredit', 'TiPct'].forEach(f => {
     const el = document.getElementById(p + f);
-    if (el) { el.value = ''; delete el.dataset.manual; }
+    if (el) { el.value = ''; delete el.dataset.manual; delete el.dataset.fixed; }
   });
   // A list of karats left behind would silently ride into the next sale.
   _tiSetParts(p, null);
@@ -16504,7 +16623,8 @@ function _tiSet(p, s) {
   // Mixed gold reopens as its list of karats (or the plain control otherwise).
   _tiSetParts(p, _tiPartsOf(s));
   const pct = document.getElementById(p + 'TiPct');
-  if (pct) pct.value = _fmtRate(parseFloat(s.tradeInDeductPct) || 0);
+  // The rate this sale was agreed at — never re-read from today's settings.
+  if (pct) { pct.value = _fmtRate(parseFloat(s.tradeInDeductPct) || 0); pct.dataset.fixed = '1'; }
   const c = document.getElementById(p + 'TiCredit');
   // Marked manual so re-opening never silently re-values a settled sale at
   // today's gold price — what was agreed is what was agreed.
@@ -16547,7 +16667,7 @@ function _gcheckLineSpec(kv, gramsRaw) {
   const spot = metal === 'silver' ? getSilverPrice() : getGoldPrice();
   const melt = spot ? parseFloat(((spot / TROY_OZ_TO_GRAM) * pure).toFixed(2)) : null;
   if (melt == null) return null;
-  const ex = _tradeInDeductPct(), cb = _cashBuyDeductPct();
+  const ex = _tradeInDeductPct(metal, karat), cb = _cashBuyDeductPct(metal, karat);
   return { metal, karat, fineness: preset.f, grams: _gRound(grams), pure, melt,
            exPct: ex, cashPct: cb,
            exchange: parseFloat((melt * (1 - ex / 100)).toFixed(2)),
@@ -16782,9 +16902,12 @@ function _gcheckArm() {
   if (st.incomplete > 0 || !st.groups.length) return;
   // One karat holds exactly as before; mixed gold (v13.33) holds every karat, each
   // of which goes into its own pile when the sale is recorded.
+  // Several karats may carry different rates, so the sale stores the EFFECTIVE
+  // one: the share of the metal value actually taken off the lot.
+  const _effEx = st.melt > 0 ? parseFloat(((st.melt - st.exchange) / st.melt * 100).toFixed(2)) : st.groups[0].exPct;
   const spec = st.groups.length === 1 ? st.groups[0]
     : { parts: st.groups.map(g => ({ metal: g.metal, karat: g.karat, grams: g.grams, pure: g.pure })),
-        exPct: st.groups[0].exPct, exchange: st.exchange };
+        exPct: _effEx, exchange: st.exchange };
   _goldCheckPending = { spec, credit: st.exchange, ts: Date.now() };
   document.getElementById('gcheckOverlay')?.remove();
   const cur = state.currency || '€';
@@ -16812,7 +16935,7 @@ function _consumePendingGoldCheck() {
       if (k) k.innerHTML = _tiKaratOptions(spec.metal + ':' + spec.karat);
       const w = document.getElementById('saleTiWeight'); if (w) w.value = spec.grams;
     }
-    const p = document.getElementById('saleTiPct'); if (p) p.value = _fmtRate(spec.exPct);
+    const p = document.getElementById('saleTiPct'); if (p) { p.value = _fmtRate(spec.exPct); p.dataset.fixed = '1'; }
     const c = document.getElementById('saleTiCredit');
     // Marked as hand-typed: this figure was agreed with the customer at the
     // counter, so a recompute must not quietly move it. _tiSync still caps it to
@@ -25645,6 +25768,7 @@ function loadSettingsForm() {
   { const _mw = document.getElementById('metalWastageInput'); if (_mw) _mw.value = (state.metalWastage != null && state.metalWastage !== '') ? state.metalWastage : ''; }
   { const _td = document.getElementById('tradeInDeductInput'); if (_td) _td.value = _tradeInDeductPct(); }
   { const _cb = document.getElementById('cashBuyDeductInput'); if (_cb) _cb.value = _cashBuyDeductPct(); }
+  _renderDeductTable();
   { const _ar = document.getElementById('autoRoundStepSelect'); if (_ar) _ar.value = String(_autoRoundStep()); }
   { const _arm = document.getElementById('autoRoundMinInput'); if (_arm) _arm.value = _autoRoundMin(); }
   { const _pb = document.getElementById('profitPctBaseSelect'); if (_pb) _pb.value = _profitBase(); }
@@ -25672,6 +25796,7 @@ function saveSettings() {
   { const _mwv = document.getElementById('metalWastageInput'); const _mwn = _mwv ? parseFloat(_mwv.value) : NaN; state.metalWastage = isNaN(_mwn) ? METAL_WASTE_DEFAULT : Math.max(0, Math.min(100, _mwn)); }
   { const _tdv = document.getElementById('tradeInDeductInput'); const _tdn = _tdv ? parseFloat(_tdv.value) : NaN; state.tradeInDeduct = isNaN(_tdn) ? TRADEIN_DEDUCT_DEFAULT : Math.max(0, Math.min(100, _tdn)); }
   { const _cbv = document.getElementById('cashBuyDeductInput'); const _cbn = _cbv ? parseFloat(_cbv.value) : NaN; state.cashBuyDeduct = isNaN(_cbn) ? CASHBUY_DEDUCT_DEFAULT : Math.max(0, Math.min(100, _cbn)); }
+  state.deductByKarat = _readDeductTable();
   { const _arv = document.getElementById('autoRoundStepSelect'); const _arn = _arv ? parseFloat(_arv.value) : NaN; state.autoRoundStep = isNaN(_arn) ? 5 : Math.max(0, _arn); }
   { const _armv = document.getElementById('autoRoundMinInput'); const _armn = _armv ? parseFloat(_armv.value) : NaN; state.autoRoundMin = isNaN(_armn) ? 20 : Math.max(0, _armn); }
   { const _pbv = document.getElementById('profitPctBaseSelect'); state.profitPctBase = (_pbv && _pbv.value === 'sale') ? 'sale' : 'cost'; }
@@ -30127,7 +30252,7 @@ function renderInvSummary(filteredItems) {
   });
   document.getElementById('invStatPieces').textContent = totalFiltered;
   const _isEmpSummary = !can('see_cost');
-  document.getElementById('invStatRetail').textContent = _isEmpSummary ? '—' : (totalRetail > 0 ? cur + totalRetail.toFixed(2) : '—');
+  document.getElementById('invStatRetail').textContent = _isEmpSummary ? '—' : (totalRetail > 0 ? cur + Math.round(totalRetail).toLocaleString() : '—');
   document.getElementById('invStatMetal').textContent = _isEmpSummary ? '—' : (totalMetal > 0 ? cur + Math.round(totalMetal).toLocaleString() : '—');
   // Appreciation % on the Retail & Metal totals (owner/manager only). Green up / red down,
   // matching the per-item card gain line. Blank when there's no baseline to compare against.
@@ -36969,6 +37094,11 @@ const ABOUT = {
       '🔁 Cloud ταυτότητα — αλλαγή τηλεφώνου, άνοιγμα link, πλήρης αποκατάσταση αυτόματα'
     ],
     changelog: [
+      { version: 'v13.42', date: 'Δεκέμβριος 2026', items: [
+        "🔎 ΑΝΑΖΗΤΗΣΗ ΜΕ ΦΩΤΟΓΡΑΦΙΑ: το μοντέλο AI που χρησιμοποιούσε η αναζήτηση αποσύρθηκε από τον πάροχο και η εφαρμογή περνούσε σιωπηλά σε ένα πιο αδύναμο. Τώρα χρησιμοποιεί το νεότερο Gemini 3.7 Flash — και για την αναζήτηση και για τις περιγραφές φωτογραφιών.",
+        "📊 Η «Συνολική αξία (λιανική)» στο Απόθεμα γράφεται πλέον σε ολόκληρα ευρώ με διαχωριστικό χιλιάδων, όπως η Αξία μετάλλου.",
+        "🧱 ΕΚΠΤΩΣΗ ΧΡΥΣΟΥ ΑΝΑ ΚΑΡΑΤΙ: στις Ρυθμίσεις, κάτω από τις δύο εκπτώσεις χρυσού (ανταλλαγή / μετρητά), υπάρχει νέος πίνακας ανά καράτι (24K έως 9K). Ο χρυσός με λίγα καράτια είναι κυρίως άλλα μέταλλα, γι’ αυτό συνήθως αφαιρείται περισσότερο. Ό,τι αφήσετε κενό ακολουθεί τη γενική έκπτωση — άρα αν δεν συμπληρώσετε τίποτα, δεν αλλάζει τίποτα. Το «Συμπλήρωση προτεινόμενων» βάζει προτάσεις γύρω από τις δικές σας εκπτώσεις· ισχύουν μόλις πατήσετε Αποθήκευση. Ισχύει στον «Χρυσό πελάτη» και στον χρυσό ως πληρωμή σε πώληση/παραλαβή."
+      ]},
       { version: 'v13.41', date: 'Νοέμβριος 2026', items: [
         "📦 ΝΕΑ ΠΑΡΑΛΑΒΗ: στο Απόθεμα νέο κουμπί «📦 Νέα παραλαβή». Πριν περάσετε μια παραγγελία, διαλέγετε τον προμηθευτή και γράφετε την τιμή καθαρού χρυσού (ή ασημιού) που πληρώσατε. Όσο είναι ανοιχτή, κάθε κομμάτι αυτού του προμηθευτή που προσθέτετε παίρνει ως αρχικό κόστος την τιμή που πληρώσατε — η τιμή πώλησης ακολουθεί κανονικά τη σημερινή. Με «Τέλος» βλέπετε πόσα κομμάτια μπήκαν και τι κόστισαν, και μπορείτε να γράψετε τι σας κόστισε το εμπόρευμα (χωρίς ΦΠΑ) για να δείτε αν ταιριάζει. Κλείνει μόνη της στο τέλος της ημέρας. Κάθε παραλαβή βρίσκεται ξανά από το Φίλτρο → «Παραλαβή»."
       ]},
@@ -37067,6 +37197,11 @@ const ABOUT = {
       '🔁 Cloud identity — change phone, open link, everything restored automatically'
     ],
     changelog: [
+      { version: 'v13.42', date: 'Dec 2026', items: [
+        "🔎 PHOTO SEARCH: the AI model behind photo search was retired by its provider and the app had been quietly falling back to a weaker one. It now uses the newer Gemini 3.7 Flash — for the search and for photo descriptions.",
+        "📊 Stock “Total retail value” now shows whole euros with a thousands separator, like Metal value.",
+        "🧱 GOLD DEDUCTION PER KARAT: in Settings, under the two gold deductions (exchange / cash), there is a new per-karat table (24K to 9K). Low-karat gold is mostly other metals, so more is usually taken off it. Anything left blank follows the general deduction — so if you fill nothing in, nothing changes. “Fill suggested” puts in suggestions built around your own rates; they apply once you press Save. Used by “Customer's gold” and by gold taken as payment in a sale or collection."
+      ]},
       { version: 'v13.41', date: 'Nov 2026', items: [
         "📦 NEW DELIVERY: Stock has a new “📦 New delivery” button. Before entering an order, pick the supplier and type the pure gold (or silver) price you paid. While it is open, every piece from that supplier you add gets the price you paid as its initial cost — the selling price still follows today’s price. “Finish” shows how many pieces went in and what they cost, and you can type what the goods cost you (before VAT) to see if it matches. It closes itself at the end of the day. Every delivery can be found again from Filter → “Delivery”."
       ]},
@@ -41631,7 +41766,12 @@ function _findRun() {
 // WHOLE catalogue as text, and let a vision model reason about which entry it is
 // looking at. Measured: 642 in-stock pieces compact to ~16.7k tokens, which fits a
 // 1M-context model many times over and costs well under a cent per search.
-const AI_SEARCH_MODELS = ['google/gemini-2.5-flash', 'google/gemini-3.1-flash-lite', 'openai/gpt-5-mini'];
+// v13.42: google/gemini-2.5-flash was retired by the provider (Dec 2026) and every
+// search had silently fallen to the weaker "lite" model. gemini-3.7-flash replaces it.
+// It always "thinks" before answering, and those thinking tokens come out of max_tokens,
+// so AI_REASONING keeps that short and the budgets below leave room for it.
+const AI_SEARCH_MODELS = ['google/gemini-3.7-flash', 'google/gemini-3.1-flash-lite', 'openai/gpt-5-mini'];
+const AI_REASONING = { effort: 'low' };
 
 // The photo is the only thing that costs real tokens, so cap it. 768px is plenty for
 // "which of my rings is this" and keeps a phone photo from becoming a 4000px upload.
@@ -41706,7 +41846,8 @@ At most 5 matches, best first.`;
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
     body: JSON.stringify({
       models: AI_SEARCH_MODELS,           // OpenRouter falls through the list on failure
-      max_tokens: 700,
+      reasoning: AI_REASONING,
+      max_tokens: 1500,
       temperature: 0,
       messages: [{ role: 'user', content: [
         { type: 'text', text: prompt },
@@ -41920,7 +42061,7 @@ with exactly ${ids.length} sentences, in the same order as the photos.` }];
   const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-    body: JSON.stringify({ models: AI_SEARCH_MODELS, max_tokens: 600, temperature: 0,
+    body: JSON.stringify({ models: AI_SEARCH_MODELS, reasoning: AI_REASONING, max_tokens: 1200, temperature: 0,
                            messages: [{ role: 'user', content }] })
   });
   if (!res.ok) throw new Error('ai-http-' + res.status);
@@ -42521,7 +42662,7 @@ function _findOpenStock() {
   showPanel('inventory');
 }
 
-const APP_VERSION = '13.41';
+const APP_VERSION = '13.42';
 
 // ─── GOLD COLOR OPTIONS ───────────────────────────────────────────────────────
 const GOLD_COLORS = [

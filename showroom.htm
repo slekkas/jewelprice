@@ -3296,9 +3296,11 @@ async function submitInquiry() {
 
   const items = [...selected].map(k => allItems.find(i => i._key === k)).filter(Boolean);
   const itemList = items.map(i => {
-    const qr = encodeURIComponent(i.qrCode||'');
     const ref = i.seqId ? itemRefCode(i) : '';
-    const link = `https://slekkas.github.io/jewelprice/item.htm?qr=${qr}`;
+    // Link by the reference code (one code = one piece); the descriptive qrCode can be
+    // shared by look-alike pieces and would open the wrong one.
+    const qr = encodeURIComponent(ref || i.qrCode || '');
+    const link = `https://www.lekkasjewelry.com/item.htm?qr=${qr}`;
     return `• ${getLabel(i)}${ref ? ' [' + ref + ']' : ''}\n  View item: ${link}`;
   }).join('\n\n');
 
