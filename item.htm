@@ -399,9 +399,11 @@ async function loadItem() {
     const data = await res.json();
     if (!data) throw new Error('empty');
 
-    const entry = Object.entries(data).find(([k,v]) =>
-      (v.qrCode || '').toUpperCase() === qr.toUpperCase()
-    );
+    // The REFERENCE code (NK0001) names one piece; the descriptive qrCode can be shared by
+    // several look-alike pieces, so a ref match wins. Old links carry the qrCode and still work.
+    const Q = qr.toUpperCase();
+    const entry = Object.entries(data).find(([k,v]) => itemRefCode(v) === Q)
+               || Object.entries(data).find(([k,v]) => (v.qrCode || '').toUpperCase() === Q);
 
     if (!entry) {
       show(`<div class="state" style="color:#c0392b">${tr('notFound')}<br><small style="font-size:11px;color:#5A5240;margin-top:8px;display:block">${qr}</small></div>`);
