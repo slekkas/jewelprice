@@ -2971,27 +2971,9 @@
   </div>
 </div>
 
-<!-- GREETING MODAL -->
-<div id="greetingModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99998;align-items:center;justify-content:center;padding:20px">
-  <div style="background:var(--dark-2);border:1px solid rgba(201,168,76,0.3);border-radius:8px;padding:22px;max-width:440px;width:100%;max-height:90vh;overflow-y:auto">
-    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold-light);margin-bottom:6px" data-i18n="greetingTitle">✉️ Μήνυμα Ευχών</div>
-    <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px" data-i18n="greetingHint">Αντιγράψτε emails → επικόλληση στο BCC του Gmail. Αντιγράψτε κείμενο → επικόλληση στο σώμα.</div>
-    <div class="field" style="margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <label data-i18n="greetingEmailList">📋 Λίστα Email (BCC)</label>
-        <button onclick="copyGreetingEmails()" style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold);border-radius:3px;padding:4px 10px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;cursor:pointer;text-transform:uppercase" data-i18n="copy">Αντιγραφή</button>
-      </div>
-      <div id="greetingEmailListText" style="background:var(--dark-3);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:10px 12px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);word-break:break-all;line-height:1.6;min-height:40px"></div>
-    </div>
-    <div class="field" style="margin-bottom:14px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <label data-i18n="greetingMsg">✏️ Κείμενο Μηνύματος</label>
-        <button onclick="copyGreetingText()" style="background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold);border-radius:3px;padding:4px 10px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;cursor:pointer;text-transform:uppercase" data-i18n="copy">Αντιγραφή</button>
-      </div>
-      <textarea id="greetingMsgText" rows="7" style="background:var(--dark-3);border:1px solid rgba(201,168,76,0.25);border-radius:4px;color:var(--text);font-family:'DM Mono',monospace;font-size:12px;padding:10px 12px;width:100%;resize:vertical;line-height:1.6"></textarea>
-    </div>
-    <button onclick="closeGreetingModal()" style="width:100%;padding:12px;background:transparent;border:1px solid var(--wa15);color:var(--text-muted);border-radius:4px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.1em;cursor:pointer" data-i18n="close">Κλείσιμο</button>
-  </div>
+<!-- GREETING MODAL (v13.43: rebuilt by openGreetingModal) -->
+<div id="greetingModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99998;align-items:flex-start;justify-content:center;padding:env(safe-area-inset-top) 12px 12px;overflow-y:auto">
+  <div id="greetingBox" style="background:var(--dark-2);border:1px solid rgba(201,168,76,0.3);border-radius:0 0 10px 10px;padding:18px;max-width:520px;width:100%;max-height:92vh;max-height:92dvh;overflow-y:auto"></div>
 </div>
 
 <!-- INVENTORY PANEL -->
@@ -37094,6 +37076,9 @@ const ABOUT = {
       '🔁 Cloud ταυτότητα — αλλαγή τηλεφώνου, άνοιγμα link, πλήρης αποκατάσταση αυτόματα'
     ],
     changelog: [
+      { version: 'v13.43', date: 'Δεκέμβριος 2026', items: [
+        "✉️ ΕΥΧΕΣ ΜΕ EMAIL: το «Μήνυμα Ευχών» στους Πελάτες ξαναφτιάχτηκε. Οι πελάτες χωρίζονται αυτόματα σε Ελληνικά (τηλέφωνο +30 ή ελληνικό όνομα) και Αγγλικά, με δικό του θέμα και κείμενο το καθένα — μπορείτε να αλλάξετε τη γλώσσα ή να εξαιρέσετε κάποιον. Κάθε παρτίδα (40 email) ανοίγει έτοιμο email στο Gmail από το lekkasjewelry@gmail.com με τους παραλήπτες σε Κρυφή κοινοποίηση. Πατάτε Αποστολή και μετά «✓ Στάλθηκε», ώστε να μη σταλεί κανείς δύο φορές. Προαιρετικά προσθέστε τον σύνδεσμο του Instagram reel. Διπλά και λάθος email εντοπίζονται.",
+      ]},
       { version: 'v13.42', date: 'Δεκέμβριος 2026', items: [
         "🔎 ΑΝΑΖΗΤΗΣΗ ΜΕ ΦΩΤΟΓΡΑΦΙΑ: το μοντέλο AI που χρησιμοποιούσε η αναζήτηση αποσύρθηκε από τον πάροχο και η εφαρμογή περνούσε σιωπηλά σε ένα πιο αδύναμο. Τώρα χρησιμοποιεί το νεότερο Gemini 3.7 Flash — και για την αναζήτηση και για τις περιγραφές φωτογραφιών.",
         "📊 Η «Συνολική αξία (λιανική)» στο Απόθεμα γράφεται πλέον σε ολόκληρα ευρώ με διαχωριστικό χιλιάδων, όπως η Αξία μετάλλου.",
@@ -37197,6 +37182,9 @@ const ABOUT = {
       '🔁 Cloud identity — change phone, open link, everything restored automatically'
     ],
     changelog: [
+      { version: 'v13.43', date: 'Dec 2026', items: [
+        "✉️ EMAIL GREETINGS: the “Greeting Message” in Clients was rebuilt. Clients are split automatically into Greek (+30 phone or Greek name) and English, each with its own subject and text — you can change anyone's language or leave them out. Each batch (40 emails) opens a ready email in Gmail from lekkasjewelry@gmail.com with the recipients in BCC. Press Send, then “✓ Sent”, so nobody gets it twice. Optionally add your Instagram reel link. Duplicate and invalid emails are caught.",
+      ]},
       { version: 'v13.42', date: 'Dec 2026', items: [
         "🔎 PHOTO SEARCH: the AI model behind photo search was retired by its provider and the app had been quietly falling back to a weaker one. It now uses the newer Gemini 3.7 Flash — for the search and for photo descriptions.",
         "📊 Stock “Total retail value” now shows whole euros with a thousands separator, like Metal value.",
@@ -40368,40 +40356,250 @@ function copyAllEmails() {
   });
 }
 
-function openGreetingModal() {
-  const emails = getClients().map(c => c.email).filter(Boolean);
-  document.getElementById('greetingEmailListText').textContent = emails.length ? emails.join(', ') : (lang==='el'?'Δεν υπάρχουν emails':'No emails found');
-  const isEl = lang === 'el';
-  document.getElementById('greetingMsgText').value = isEl
-    ? `Αγαπητοί πελάτες μας,\n\nΣας ευχόμαστε Καλά Χριστούγεννα και Ευτυχισμένο το Νέο Έτος!\n\nΗ ομάδα του Κοσμηματοπωλείου Λέκκας σας εύχεται υγεία, χαρά και αγάπη.\n\nΜε εκτίμηση,\nΛέκκας Κοσμήματα\nΠηγάδια, Κάρπαθος\n+30 694 789 1151`
-    : `Dear valued customers,\n\nWishing you a Merry Christmas and a Happy New Year!\n\nThe team at Lekkas Jewelry wishes you health, joy and love.\n\nWarm regards,\nLekkas Jewelry\nPigadia, Karpathos\n+30 694 789 1151`;
-  document.getElementById('greetingModal').style.display = 'flex';
-  { const _s=document.getElementById('greetingModal'); const _sd=_s&&_s.querySelector('div'); if(_sd)_sd.scrollTop=0; }
+// ─── EMAIL GREETINGS (v13.43) ────────────────────────────────────────────────
+// Season's greetings to every client with an email, sent from the shop's Gmail.
+// Each client is put in a Greek or an English list (a +30 phone or a Greek name →
+// Greek, everyone else → English; the owner can change it per client, stored on the
+// client record as greetLang 'el'|'en'|'none'). Each list has its own subject and
+// text, and is split into batches of GREET_BATCH addresses that open as a Gmail
+// compose window (sender = the account named in the URL) with the addresses in BCC.
+// BCC keeps every address private. A batch marked as sent is remembered per device
+// for this season, so a batch is never sent twice and the screen can be closed and
+// reopened half-way through. Nothing is sent by the app itself: the owner presses
+// Send in Gmail.
+const GREET_BATCH = 40;          // keeps the compose URL short and well inside Gmail's ~500/day
+const GREET_FROM_DEFAULT = 'lekkasjewelry@gmail.com';
+const GREET_EMAIL_RE = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/;
+let _greetShowList = false;
+
+function _gEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function _greetSeason() { const d = new Date(); return String(d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1); }
+function _greetDefaults(lng) {
+  return lng === 'el' ? {
+    subject: 'Καλά Χριστούγεννα από τα Κοσμήματα Λέκκας',
+    body: 'Αγαπητοί φίλοι,\n\nΣας ευχαριστούμε θερμά που μας επισκεφθήκατε φέτος στο κατάστημά μας στα Πηγάδια.\n\nΣας ευχόμαστε Καλά Χριστούγεννα και ένα Ευτυχισμένο Νέο Έτος, με υγεία, χαρά και αγάπη.\n\nΘα χαρούμε να σας ξαναδούμε στην Κάρπαθο!\n\nΜε εκτίμηση,\nΣωτήρης Λέκκας\nΚοσμήματα Λέκκας · Πηγάδια, Κάρπαθος\n+30 694 789 1151 · www.lekkasjewelry.com\n\nΑν δεν επιθυμείτε να λαμβάνετε τις ευχές μας, απαντήστε απλώς σε αυτό το email.'
+  } : {
+    subject: "Season's Greetings from Lekkas Jewelry",
+    body: "Dear friends,\n\nThank you so much for visiting our shop in Pigadia this year.\n\nWe wish you a Merry Christmas and a Happy New Year, full of health, joy and love.\n\nWe hope to welcome you back to Karpathos soon!\n\nWarm regards,\nSotiris Lekkas\nLekkas Jewelry · Pigadia, Karpathos\n+30 694 789 1151 · www.lekkasjewelry.com\n\nIf you would rather not receive our greetings, simply reply to this email."
+  };
+}
+function _greetTpl() {
+  let t = {};
+  try { t = JSON.parse(localStorage.getItem('jpro_greetTpl') || '{}') || {}; } catch(e) {}
+  const out = {};
+  ['el','en'].forEach(l => {
+    const d = _greetDefaults(l), s = t[l] || {};
+    out[l] = { subject: s.subject != null ? s.subject : d.subject, body: s.body != null ? s.body : d.body };
+  });
+  return out;
+}
+function _greetSaveTpl(lng, field, val) {
+  const t = _greetTpl(); t[lng][field] = val;
+  try { localStorage.setItem('jpro_greetTpl', JSON.stringify(t)); } catch(e) {}
+}
+function _greetResetTpl(lng) {
+  const t = _greetTpl(); t[lng] = _greetDefaults(lng);
+  try { localStorage.setItem('jpro_greetTpl', JSON.stringify(t)); } catch(e) {}
+  _greetRender();
+}
+function _greetFrom() { return (localStorage.getItem('jpro_greetFrom') || GREET_FROM_DEFAULT).trim(); }
+function _greetLink() { return (localStorage.getItem('jpro_greetLink') || '').trim(); }
+function _greetSetPref(key, val) { try { localStorage.setItem(key, String(val || '').trim()); } catch(e) {} }
+
+// Sent addresses for THIS season (Jul–Jun, so a Christmas run that spills into
+// January stays one campaign). A new season starts empty by itself.
+function _greetSent() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem('jpro_greetSent') || 'null'); } catch(e) {}
+  if (!o || o.season !== _greetSeason() || !Array.isArray(o.emails)) o = { season: _greetSeason(), emails: [] };
+  return o;
+}
+function _greetSaveSent(o) { try { localStorage.setItem('jpro_greetSent', JSON.stringify(o)); } catch(e) {} }
+
+function _greetAutoLang(c) {
+  const ph = String(c.phone || '').replace(/\s/g, '');
+  if (ph.startsWith('+30') || ph.startsWith('0030')) return 'el';
+  if (/[\u0370-\u03FF\u1F00-\u1FFF]/.test(c.name || '')) return 'el';
+  return 'en';
+}
+function _greetLangOf(c) {
+  return (c.greetLang === 'el' || c.greetLang === 'en' || c.greetLang === 'none') ? c.greetLang : _greetAutoLang(c);
 }
 
+// One entry per distinct address (case-insensitive). A client may hold one
+// address; two clients sharing an address are one recipient.
+function _greetRecipients() {
+  const seen = new Map(), invalid = [];
+  getClients().forEach(c => {
+    const raw = String(c.email || '').trim();
+    if (!raw) return;
+    if (!GREET_EMAIL_RE.test(raw)) { invalid.push({ name: c.name || '', email: raw }); return; }
+    const key = raw.toLowerCase();
+    if (seen.has(key)) { seen.get(key).ids.push(c.id); return; }
+    seen.set(key, { email: raw, key, name: c.name || '', ids: [c.id], lang: _greetLangOf(c) });
+  });
+  const all = [...seen.values()].sort((a, b) => (a.name || a.email).localeCompare(b.name || b.email, 'el'));
+  return { all, invalid };
+}
+
+function _greetBody(lng) {
+  const t = _greetTpl()[lng], link = _greetLink();
+  if (!link || t.body.includes(link)) return t.body;
+  const lbl = lng === 'el' ? 'Δείτε τις ευχές μας στο Instagram:' : 'See our greetings on Instagram:';
+  return t.body + '\n\n' + lbl + '\n' + link;
+}
+
+function _greetBatches() {
+  const { all } = _greetRecipients(), sent = new Set(_greetSent().emails);
+  const out = { el: [], en: [] };
+  ['el','en'].forEach(l => {
+    const list = all.filter(r => r.lang === l && !sent.has(r.key));
+    for (let i = 0; i < list.length; i += GREET_BATCH) out[l].push(list.slice(i, i + GREET_BATCH));
+  });
+  return out;
+}
+
+function openGreetingModal() {
+  _greetShowList = false;
+  document.getElementById('greetingModal').style.display = 'flex';
+  _greetRender();
+  const b = document.getElementById('greetingBox'); if (b) b.scrollTop = 0;
+}
 function closeGreetingModal() {
   document.getElementById('greetingModal').style.display = 'none';
 }
 
-function copyGreetingEmails() {
-  const txt = document.getElementById('greetingEmailListText').textContent;
-  if (!txt || txt.includes('Δεν') || txt.includes('No ')) return;
-  navigator.clipboard.writeText(txt).then(() => {
-    const btn = event.target;
-    const orig = btn.textContent;
-    btn.textContent = t('copied');
-    setTimeout(() => btn.textContent = orig, 1500);
-  });
+function _greetRender() {
+  const box = document.getElementById('greetingBox');
+  if (!box) return;
+  const el = lang === 'el';
+  const { all, invalid } = _greetRecipients();
+  const sentO = _greetSent(), sent = new Set(sentO.emails);
+  const batches = _greetBatches();
+  const tpl = _greetTpl();
+  const cnt = l => all.filter(r => r.lang === l).length;
+  const sentCnt = all.filter(r => sent.has(r.key) && r.lang !== 'none').length;
+  const total = cnt('el') + cnt('en');
+  const btn = 'background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);color:var(--gold-light);border-radius:4px;padding:7px 10px;font-family:\'DM Mono\',monospace;font-size:10px;letter-spacing:0.06em;cursor:pointer;text-transform:uppercase';
+  const inp = 'width:100%;background:var(--dark-3);border:1px solid rgba(201,168,76,0.25);border-radius:4px;color:var(--text);font-family:\'DM Mono\',monospace;font-size:12px;padding:9px 10px';
+  const lbl = 'font-size:10px;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin:12px 0 5px';
+
+  const section = l => {
+    const name = l === 'el' ? (el ? 'Ελληνικά' : 'Greek') : (el ? 'Αγγλικά' : 'English');
+    const bl = batches[l];
+    const rows = bl.length ? bl.map((b, i) => `
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(201,168,76,0.1)">
+        <div style="flex:1;min-width:110px;font-size:12px;color:var(--text)">${el ? 'Παρτίδα' : 'Batch'} ${i + 1} <span style="color:var(--text-muted)">· ${b.length} email</span></div>
+        <button style="${btn}" onclick="_greetOpenGmail('${l}',${i})">✉️ Gmail</button>
+        <button style="${btn}" onclick="_greetCopyBatch('${l}',${i})">${el ? 'Αντιγραφή' : 'Copy'}</button>
+        <button style="${btn};background:rgba(76,175,132,0.12);border-color:rgba(76,175,132,0.4);color:var(--gain)" onclick="_greetMarkSent('${l}',${i})">✓ ${el ? 'Στάλθηκε' : 'Sent'}</button>
+      </div>`).join('')
+      : `<div style="font-size:12px;color:var(--text-muted);padding:8px 0;border-top:1px solid rgba(201,168,76,0.1)">${cnt(l) ? (el ? '✓ Όλα στάλθηκαν' : '✓ All sent') : (el ? 'Κανένας παραλήπτης' : 'No recipients')}</div>`;
+    return `
+    <div style="border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:12px;margin-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--gold-light)">${name} <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted)">(${cnt(l)})</span></div>
+        <button style="${btn};padding:4px 8px;font-size:9px" onclick="_greetCopyText('${l}')">${el ? 'Αντιγραφή κειμένου' : 'Copy text'}</button>
+      </div>
+      <div style="${lbl}">${el ? 'Θέμα' : 'Subject'}</div>
+      <input type="text" style="${inp}" value="${_gEsc(tpl[l].subject)}" oninput="_greetSaveTpl('${l}','subject',this.value)">
+      <div style="${lbl};display:flex;justify-content:space-between;align-items:center"><span>${el ? 'Κείμενο' : 'Message'}</span>
+        <button style="background:none;border:none;color:var(--text-muted);font-size:10px;cursor:pointer;text-decoration:underline" onclick="_greetResetTpl('${l}')">${el ? '↺ προεπιλογή' : '↺ default'}</button></div>
+      <textarea rows="9" style="${inp};resize:vertical;line-height:1.55" oninput="_greetSaveTpl('${l}','body',this.value)">${_gEsc(tpl[l].body)}</textarea>
+      <div style="margin-top:8px">${rows}</div>
+    </div>`;
+  };
+
+  const listRows = all.map((r, i) => {
+    const seg = (v, t) => `<button onclick="_greetSetLang(${i},'${v}')" style="padding:4px 7px;font-family:'DM Mono',monospace;font-size:10px;cursor:pointer;border:1px solid rgba(201,168,76,0.3);border-radius:3px;${r.lang === v ? 'background:var(--gold);color:var(--ink);' : 'background:transparent;color:var(--text-muted);'}">${t}</button>`;
+    return `<div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid rgba(201,168,76,0.08)">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${_gEsc(r.name || '—')}${sent.has(r.key) ? ` <span style="color:var(--gain);font-size:10px">✓</span>` : ''}</div>
+        <div style="font-size:10px;color:var(--text-muted);font-family:'DM Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${_gEsc(r.email)}</div>
+      </div>
+      ${seg('el', 'ΕΛ')}${seg('en', 'EN')}${seg('none', '✕')}
+    </div>`;
+  }).join('');
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold-light)">${el ? '✉️ Ευχές με Email' : '✉️ Email Greetings'}</div>
+      <button onclick="closeGreetingModal()" style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1">✕</button>
+    </div>
+    <div style="font-size:12px;color:var(--text-muted);line-height:1.55;margin-top:4px">${el
+      ? `${total} πελάτες με email · ${sentCnt} στάλθηκαν φέτος. Κάθε παρτίδα ανοίγει ένα νέο email στο Gmail με τους παραλήπτες σε <b>Κρυφή κοινοποίηση (BCC)</b> — κανείς δεν βλέπει τα email των άλλων. Πατήστε Αποστολή στο Gmail και μετά «✓ Στάλθηκε».`
+      : `${total} clients with an email · ${sentCnt} sent this season. Each batch opens a new Gmail message with the recipients in <b>BCC</b> — nobody sees anyone else's address. Press Send in Gmail, then "✓ Sent".`}</div>
+
+    <div style="${lbl}">${el ? 'Αποστολέας (λογαριασμός Gmail)' : 'Sender (Gmail account)'}</div>
+    <input type="email" style="${inp}" value="${_gEsc(_greetFrom())}" onchange="_greetSetPref('jpro_greetFrom',this.value||'${GREET_FROM_DEFAULT}')" autocomplete="off">
+    <div style="font-size:10px;color:var(--text-muted);margin-top:4px">${el ? 'Πρέπει να είστε συνδεδεμένοι σε αυτόν τον λογαριασμό στο Gmail του browser.' : 'You must be signed in to this account in Gmail in this browser.'}</div>
+
+    <div style="${lbl}">${el ? 'Σύνδεσμος Instagram (προαιρετικό)' : 'Instagram link (optional)'}</div>
+    <input type="url" style="${inp}" value="${_gEsc(_greetLink())}" placeholder="https://www.instagram.com/reel/…" oninput="_greetSetPref('jpro_greetLink',this.value)" autocomplete="off">
+    <div style="font-size:10px;color:var(--text-muted);margin-top:4px">${el ? 'Προστίθεται στο τέλος και των δύο μηνυμάτων.' : 'Added at the end of both messages.'}</div>
+
+    ${section('el')}${section('en')}
+
+    ${total > 450 ? `<div style="font-size:11px;color:var(--warn);margin-top:12px">${el ? '⚠️ Το Gmail επιτρέπει περίπου 500 παραλήπτες την ημέρα. Στείλτε τις υπόλοιπες παρτίδες αύριο.' : '⚠️ Gmail allows about 500 recipients a day. Send the remaining batches tomorrow.'}</div>` : ''}
+    ${invalid.length ? `<div style="font-size:11px;color:var(--warn);margin-top:12px;line-height:1.5">${el ? '⚠️ Μη έγκυρα email (διορθώστε τα στους Πελάτες):' : '⚠️ Invalid emails (fix them in Clients):'}<br>${invalid.map(x => `${_gEsc(x.name)} — <span style="font-family:'DM Mono',monospace">${_gEsc(x.email)}</span>`).join('<br>')}</div>` : ''}
+
+    <div style="margin-top:14px">
+      <button style="${btn};width:100%" onclick="_greetShowList=!_greetShowList;_greetRender()">${_greetShowList ? '▲' : '▼'} ${el ? `Παραλήπτες & γλώσσα (${all.length})` : `Recipients & language (${all.length})`}</button>
+      ${_greetShowList ? `<div style="font-size:10px;color:var(--text-muted);margin:8px 0 4px">${el ? 'Αυτόματα: τηλέφωνο +30 ή ελληνικό όνομα → Ελληνικά. ✕ = να μην σταλεί.' : 'Automatic: +30 phone or Greek name → Greek. ✕ = do not send.'}</div>${listRows}` : ''}
+    </div>
+
+    ${sentCnt ? `<button onclick="_greetResetSent()" style="margin-top:12px;background:none;border:none;color:var(--text-muted);font-size:11px;cursor:pointer;text-decoration:underline">${el ? 'Μηδενισμός «στάλθηκε» (ξεκίνημα από την αρχή)' : 'Reset "sent" (start over)'}</button>` : ''}
+    <button onclick="closeGreetingModal()" style="width:100%;margin-top:14px;padding:12px;background:transparent;border:1px solid var(--wa15);color:var(--text-muted);border-radius:4px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.1em;cursor:pointer">${el ? 'ΚΛΕΙΣΙΜΟ' : 'CLOSE'}</button>`;
 }
 
-function copyGreetingText() {
-  const txt = document.getElementById('greetingMsgText').value;
-  navigator.clipboard.writeText(txt).then(() => {
-    const btn = event.target;
-    const orig = btn.textContent;
-    btn.textContent = t('copied');
-    setTimeout(() => btn.textContent = orig, 1500);
+function _greetBatch(l, i) { const b = _greetBatches()[l]; return b && b[i] ? b[i] : null; }
+
+function _greetGmailUrl(l, b) {
+  const from = _greetFrom(), t = _greetTpl()[l];
+  return 'https://mail.google.com/mail/u/' + encodeURIComponent(from).replace('%40', '@') + '/?view=cm&fs=1&tf=1'
+    + '&to=' + encodeURIComponent(from)
+    + '&bcc=' + encodeURIComponent(b.map(r => r.email).join(','))
+    + '&su=' + encodeURIComponent(t.subject)
+    + '&body=' + encodeURIComponent(_greetBody(l));
+}
+function _greetOpenGmail(l, i) {
+  const b = _greetBatch(l, i); if (!b) return;
+  const w = window.open(_greetGmailUrl(l, b), '_blank');
+  if (!w) showToast(lang === 'el' ? '⚠️ Ο browser μπλόκαρε το νέο παράθυρο — επιτρέψτε τα αναδυόμενα' : '⚠️ The browser blocked the new window — allow pop-ups');
+}
+function _greetCopyBatch(l, i) {
+  const b = _greetBatch(l, i); if (!b) return;
+  navigator.clipboard.writeText(b.map(r => r.email).join(', ')).then(() =>
+    showToast((lang === 'el' ? '✓ Αντιγράφηκαν ' : '✓ Copied ') + b.length + ' email — BCC'));
+}
+function _greetCopyText(l) {
+  const t = _greetTpl()[l];
+  navigator.clipboard.writeText(t.subject + '\n\n' + _greetBody(l)).then(() => showToast('✓ ' + t.subject));
+}
+function _greetMarkSent(l, i) {
+  const b = _greetBatch(l, i); if (!b) return;
+  const o = _greetSent(), s = new Set(o.emails);
+  b.forEach(r => s.add(r.key));
+  o.emails = [...s]; _greetSaveSent(o);
+  showToast((lang === 'el' ? '✓ Σημειώθηκαν ' : '✓ Marked ') + b.length + (lang === 'el' ? ' ως σταλμένα' : ' as sent'));
+  _greetRender();
+}
+function _greetResetSent() {
+  showConfirm(lang === 'el' ? 'Να ξεχαστούν τα σταλμένα της φετινής χρονιάς; Όλοι οι παραλήπτες θα εμφανιστούν ξανά.' : 'Forget what was sent this season? Every recipient will show again.', () => {
+    _greetSaveSent({ season: _greetSeason(), emails: [] });
+    _greetRender();
   });
+}
+// The language choice belongs to the CLIENT (it is right next year too), so it is
+// stored on the client record and synced like any other client edit.
+function _greetSetLang(idx, v) {
+  const r = _greetRecipients().all[idx]; if (!r) return;
+  const list = getClients(), ids = new Set(r.ids.map(String));
+  list.forEach(c => { if (ids.has(String(c.id))) c.greetLang = v; });
+  saveClientsLocal(list); pushClientsToCloud(list);
+  _greetRender();
 }
 
 // ─── SHARE QUOTE AS PDF (html2canvas → jsPDF) ───────────────────────────────
@@ -42662,7 +42860,7 @@ function _findOpenStock() {
   showPanel('inventory');
 }
 
-const APP_VERSION = '13.42';
+const APP_VERSION = '13.43';
 
 // ─── GOLD COLOR OPTIONS ───────────────────────────────────────────────────────
 const GOLD_COLORS = [
